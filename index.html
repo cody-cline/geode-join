@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-gK5Ka3LoVNW/rqGWzxWt6v4gj7GfTzoP26dN8lOxjLU='; script-src 'sha256-TPi3u2ga2sZqeXVhHRKgAqErj/tp85/IyCOGjuDJQpc='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0f14">
+<title>Open in Geode</title>
+<meta property="og:title" content="Join a Minecraft server with Geode">
+<meta property="og:description" content="Opens Geode, which gets the right version and mods for you.">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#0b0f14;color:#e6edf3;font:16px/1.5 system-ui,sans-serif}
+main{width:100%;max-width:400px}
+img{display:block;width:56px;height:56px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:650}
+p{margin:0 0 24px;color:#99a6b5}
+a,button{font:inherit}
+.go,.copy{display:block;width:100%;padding:11px 16px;border-radius:8px;border:1px solid #2e3a4a;background:#161d27;color:#e6edf3;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.go{background:#4ade80;border-color:#4ade80;color:#04140a;margin-bottom:10px}
+.go:hover{background:#6ee7a0}
+.copy:hover{background:#1c2531}
+:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+.get{margin:24px 0 0;padding-top:20px;border-top:1px solid #212b38}
+.get a{color:#4ade80}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.png" alt="" width="56" height="56">
+<h1 id="title">Geode</h1>
+<p id="say">A Minecraft launcher and server manager.</p>
+<a id="go" class="go" hidden>Open Geode</a>
+<button id="copy" class="copy" type="button" hidden>Copy the link instead</button>
+<p class="get">Don't have Geode yet? <a href="https://github.com/cody-cline/geode/releases/latest" rel="noreferrer">Download it</a>, then come back to this page.</p>
+</main>
+<script>
+// What comes after the # never leaves the browser. Only the two kinds of link
+// Geode has are ever opened, and Geode checks them again itself.
+function geodeLink(hash) {
+  const rest = hash.replace(/^#/, "");
+  return rest.length < 2000 && /^(join|pack)\?[A-Za-z0-9\-._~:\/%&=]+$/.test(rest) ? "geode://" + rest : null;
+}
+function show() {
+  const link = geodeLink(location.hash);
+  const at = (id) => document.getElementById(id);
+  at("go").hidden = at("copy").hidden = !link;
+  if (link) {
+    at("title").textContent = "Opening Geode…";
+    at("say").textContent = "If your browser asks, let it open Geode. If nothing happens, press the button.";
+    at("go").href = link;
+    at("copy").onclick = async () => {
+      await navigator.clipboard.writeText(link);
+      at("copy").textContent = "Copied. Paste it into Geode";
+    };
+    location.href = link;
+  } else if (location.hash.length > 1) {
+    at("title").textContent = "This link isn't complete";
+    at("say").textContent = "Ask whoever sent it to copy the whole link and send it again.";
+  }
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 A page that opens a [Geode](https://github.com/cody-cline/geode) link, for places like Discord that only make web links clickable.
 
-Take a `geode://` link and put this in place of `geode://`:
+Take a `geode://` link and put this in front of it, or in place of its `geode://`:
 
 ```
 https://cody-cline.github.io/geode-join/#

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-gK5Ka3LoVNW/rqGWzxWt6v4gj7GfTzoP26dN8lOxjLU='; script-src 'sha256-TPi3u2ga2sZqeXVhHRKgAqErj/tp85/IyCOGjuDJQpc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-gK5Ka3LoVNW/rqGWzxWt6v4gj7GfTzoP26dN8lOxjLU='; script-src 'sha256-k6CjXnvhdQInzRePQ93JvVfHM0oBvZlj/qyUrDiRFew='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -43,7 +43,7 @@ a,button{font:inherit}
 // What comes after the # never leaves the browser. Only the two kinds of link
 // Geode has are ever opened, and Geode checks them again itself.
 function geodeLink(hash) {
-  const rest = hash.replace(/^#/, "");
+  const rest = hash.replace(/^#(geode:\/\/)?/, "");
   return rest.length < 2000 && /^(join|pack)\?[A-Za-z0-9\-._~:\/%&=]+$/.test(rest) ? "geode://" + rest : null;
 }
 function show() {
